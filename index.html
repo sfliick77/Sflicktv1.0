@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SflickTV - Centro de Entretenimento</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a237e, #311b92, #4a148c);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: #00e5ff;
+        }
+        
+        .logo-text {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00e5ff, #3949ab);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header-info {
+            display: flex;
+            gap: 20px;
+            font-size: 1.2rem;
+        }
+        
+        /* Menu Principal */
+        .main-menu {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .menu-item {
+            padding: 15px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .menu-item:hover, .menu-item.active {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        /* Destaques */
+        .featured {
+            margin-bottom: 40px;
+        }
+        
+        .featured-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-left: 15px;
+            border-left: 4px solid #00e5ff;
+        }
+        
+        .featured-content {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding: 15px;
+            scrollbar-width: none;
+        }
+        
+        .featured-content::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .featured-item {
+            min-width: 300px;
+            height: 170px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #3949ab, #1a237e);
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+        }
+        
+        .featured-item:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Grades de Apps */
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .app-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .app-card:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        .app-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #00e5ff, #3949ab);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+        
+        .app-name {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        /* Navegação por controle remoto */
+        .highlight {
+            outline: 3px solid #00e5ff;
+            outline-offset: 3px;
+            transition: outline 0.2s;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .apps-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .main-menu {
+                flex-wrap: wrap;
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-tv"></i></div>
+                <div class="logo-text">SflickTV</div>
+            </div>
+            <div class="header-info">
+                <div class="time" id="current-time">20:30</div>
+                <div class="date" id="current-date">Seg, 12 Jun</div>
+            </div>
+        </header>
+        
+        <!-- Menu Principal -->
+        <nav class="main-menu">
+            <div class="menu-item active">
+                <i class="fas fa-home"></i> Início
+            </div>
+            <div class="menu-item">
+                <i class="fas fa-play-circle"></i> Vídeos
+            </div>
+            <div class="menu-item">
+                <i class="fas fa-music"></i> Música
+            </div>
+            <div class="menu-item">
+                <i class="fas fa-gamepad"></i> Jogos
+            </div>
+            <div class="menu-item">
+                <i class="fas fa-th"></i> Apps
+            </div>
+            <div class="menu-item">
+                <i class="fas fa-cog"></i> Configurações
+            </div>
+        </nav>
+        
+        <!-- Destaques -->
+        <section class="featured">
+            <h2 class="featured-title">Em Destaque</h2>
+            <div class="featured-content">
+                <div class="featured-item" style="background: linear-gradient(135deg, #ff6b6b, #c53b3b);">
+                    <h3>Filmes Populares</h3>
+                </div>
+                <div class="featured-item" style="background: linear-gradient(135deg, #42a5f5, #1976d2);">
+                    <h3>Séries em Alta</h3>
+                </div>
+                <div class="featured-item" style="background: linear-gradient(135deg, #66bb6a, #2e7d32);">
+                    <h3>Lançamentos</h3>
+                </div>
+                <div class="featured-item" style="background: linear-gradient(135deg, #ab47bc, #8e24aa);">
+                    <h3>Para Assistir</h3>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Apps de Vídeo -->
+        <section class="featured">
+            <h2 class="featured-title">Streaming e Vídeos</h2>
+            <div class="apps-grid">
+                <div class="app-card" data-app="youtube">
+                    <div class="app-icon" style="background: linear-gradient(135deg, #ff0000, #cc0000);">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="app-name">YouTube</div>
+                </div>
+                <div class="app-card" data-app="netflix">
+                    <div class="app-icon" style="background: linear-gradient(135deg, #e50914, #b5070f);">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <div class="app-name">Netflix</div>
+                </div>
+                <div class="app-card" data-app="prime">
+                    <div class="app-icon" style="background: linear-gradient(135deg, #00a8e1, #0090c1);">
+                        <i class="fab fa-amazon"></i>
+                    </div>
+                    <div class="app-name">Prime Video</div>
+                </div>
+                <div class="app-card" data-app="twitch">
+                    <div class="app-icon" style="background: linear-gradient(135deg, #9146ff, #772ce8);">
+                        <i class="fab fa-twitch"></i>
+                    </div>
+                    <div class="app-name">Twitch</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Apps de Música -->
+        <section class="featured">
+            <h2 class="featured-title">Música e Áudio</h2>
+            <div class="apps-grid">
+                <div class="app-card" data-app="spotify">
+                    <div class="app-icon" style="background: linear-gradient(135deg, #1db954, #1ed760);">
+                        <i class="fab fa-spotify"></i>
+                    </div>
+                    <div class="app-name">Spotify</div>
+                </div>
+                <div class="app-card" data-app="deezer">
+                    <div class="app-icon" style="background: linear-gradient(135deg, #feaa2d, #ff6b6b);">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="app-name">Deezer</div>
+                </div>
+                <div class="app-card" data-app="radio">
+                    <div class="app-icon" style="background: linear-gradient(135deg, #42a5f5, #2196f3);">
+                        <i class="fas fa-radio"></i>
+                    </div>
+                    <div class="app-name">Rádio Online</div>
+                </div>
+                <div class="app-card" data-app="soundcloud">
+                    <div class="app-icon" style="background: linear-gradient(135deg, #ff7700, #ff5500);">
+                        <i class="fab fa-soundcloud"></i>
+                    </div>
+                    <div class="app-name">SoundCloud</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Apps de Jogos -->
+        <section class="featured">
+            <h2 class="featured-title">Jogos e Entretenimento</h2>
+            <div class="apps-grid">
+                <div class="app-card" data-app="games">
+                    <div class="app-icon" style="background: linear-gradient(135deg, #ff6b6b, #ee5a52);">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <div class="app-name">Jogos HTML5</div>
+                </div>
+                <div class="app-card" data-app="puzzle">
+                    <div class="app-icon" style="background: linear-gradient(135deg, #ab47bc, #9c27b0);">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <div class="app-name">Quebra-Cabeças</div>
+                </div>
+                <div class="app-card" data-app="cards">
+                    <div class="app-icon" style="background: linear-gradient(135deg, #66bb6a, #4caf50);">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="app-name">Jogos de Cartas</div>
+                </div>
+                <div class="app-card" data-app="kids">
+                    <div class="app-icon" style="background: linear-gradient(135deg, #ffca28, #ffb300);">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <div class="app-name">Infantil</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer>
+            <p>SflickTV &copy; 2023 - Centro de Entretenimento</p>
+            <p>Use as setas do controle remoto para navegar e OK para selecionar</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Atualizar data e hora
+            function updateDateTime() {
+                const now = new Date();
+                const timeElement = document.getElementById('current-time');
+                const dateElement = document.getElementById('current-date');
+                
+                // Formatar hora
+                const time = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+                
+                // Formatar data
+                const options = { weekday: 'short', day: 'numeric', month: 'short' };
+                const date = now.toLocaleDateString('pt-BR', options);
+                
+                timeElement.textContent = time;
+                dateElement.textContent = date;
+            }
+            
+            // Atualizar a cada minuto
+            updateDateTime();
+            setInterval(updateDateTime, 60000);
+            
+            // Navegação com controle remoto
+            let currentElement = 0;
+            const focusableElements = document.querySelectorAll('.menu-item, .app-card, .featured-item');
+            
+            // Adicionar navegação por teclado
+            document.addEventListener('keydown', function(e) {
+                // Verificar se é uma tecla de direção ou Enter
+                if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter'].includes(e.key)) {
+                    // Remover destaque atual
+                    focusableElements.forEach(el => el.classList.remove('highlight'));
+                    
+                    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                        currentElement = (currentElement + 1) % focusableElements.length;
+                    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                        currentElement = (currentElement - 1 + focusableElements.length) % focusableElements.length;
+                    } else if (e.key === 'Enter') {
+                        const app = focusableElements[currentElement].getAttribute('data-app');
+                        if (app) {
+                            openApp(app);
+                        } else {
+                            focusableElements[currentElement].click();
+                        }
+                        return;
+                    }
+                    
+                    // Adicionar destaque ao elemento atual
+                    focusableElements[currentElement].classList.add('highlight');
+                    focusableElements[currentElement].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    
+                    // Prevenir comportamento padrão
+                    e.preventDefault();
+                }
+            });
+            
+            // Função para abrir apps
+            function openApp(appName) {
+                const appUrls = {
+                    youtube: 'https://www.youtube.com/tv',
+                    netflix: 'https://www.netflix.com',
+                    prime: 'https://www.primevideo.com',
+                    twitch: 'https://www.twitch.tv',
+                    spotify: 'https://open.spotify.com',
+                    deezer: 'https://www.deezer.com',
+                    radio: 'https://onlineradiobox.com',
+                    soundcloud: 'https://soundcloud.com',
+                    games: 'https://html5games.com',
+                    puzzle: 'https://www.arkadium.com/html5-games/',
+                    cards: 'https://www.solitaire.org',
+                    kids: 'https://pbskids.org/games'
+                };
+                
+                if (appUrls[appName]) {
+                    window.open(appUrls[appName], '_blank');
+                }
+            }
+            
+            // Inicializar com o primeiro elemento em destaque
+            if (focusableElements.length > 0) {
+                focusableElements[0].classList.add('highlight');
+            }
+            
+            // Adicionar interação de clique para os cards de app
+            document.querySelectorAll('.app-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const app = this.getAttribute('data-app');
+                    if (app) {
+                        openApp(app);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
